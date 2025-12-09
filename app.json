@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "wellness-tracker",
+    "name": "Wellness Tracker",
     "slug": "wellness-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,21 +10,52 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#6366f1"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wellnesstracker.app",
+      "infoPlist": {
+        "NSMotionUsageDescription": "This app uses motion sensors to track your daily steps and activity.",
+        "NSHealthShareUsageDescription": "This app needs access to your health data to track steps and activity.",
+        "NSHealthUpdateUsageDescription": "This app needs to update your health data to sync steps and activity."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#6366f1"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.wellnesstracker.app",
+      "permissions": [
+        "ACTIVITY_RECOGNITION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow Wellness Tracker to access motion sensors for step tracking."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Wellness Tracker to use your location for activity tracking."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id-here"
+      }
     }
   }
 }
